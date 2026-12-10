@@ -22,7 +22,7 @@ const BB_PERIOD = 20;
 const BB_SIGMA = 2;
 const LOW_PERIOD = 20;
 const MIN_BARS = 60; // bars of history before the first entry is allowed
-const PULLBACK_MIN_BPS = 75; // dip must sit >= 100 bps below the session high
+const PULLBACK_MIN_BPS = 100; // dip must sit >= 100 bps below the session high
 const STOP_BPS = 275; // trailing stop, bps below the position's peak value
 // (275 sits in the middle of the 250–300 plateau that grades identically
 // on the practice window; 225 and below behave differently, so the
@@ -227,7 +227,7 @@ function decide(line: CandleLine): Decision {
 
   // 3. Decide for this line.
   if (position !== null && position.asset === asset) {
-    // Riding: trailing stop 200 bps below the position's peak value,
+    // Riding: trailing stop 275 bps below the position's peak value,
     // valued at each close. Once it fires the ride is over.
     const value = valueOf(position.qty, close);
     if (value > peakValue) peakValue = value;
